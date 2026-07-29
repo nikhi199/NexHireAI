@@ -31,7 +31,7 @@ def api_users():
         users=users
     )
 
-def get_api_jobs(search_term="SQL developer Fresher jobs in india"):
+def get_api_jobs(search_term="Database Developer fresher in mumbai India"):
 
     url = "https://jsearch.p.rapidapi.com/search-v2"
 
