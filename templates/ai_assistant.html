@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexHireAI - Career Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f6;
+            min-height: 100vh;
+            color: #222;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #0d8f63;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .home-btn {
+            text-decoration: none;
+            color: #0d8f63;
+            border: 1px solid #0d8f63;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background: #0d8f63;
+            color: white;
+        }
+
+        /* Main section */
+        .main-container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .chat-card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 75vh;
+            min-height: 500px;
+        }
+
+        /* Chat Header */
+        .chat-header {
+            background: #0d8f63;
+            color: white;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bot-icon {
+            font-size: 35px;
+            background: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-header h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .chat-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Messages */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 14px 18px;
+            border-radius: 15px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .assistant {
+            background: #eaf7f1;
+            color: #222;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user {
+            background: #0d8f63;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .typing {
+            color: #777;
+            font-style: italic;
+            padding: 10px;
+        }
+
+        /* Suggestions */
+        .suggestions {
+            padding: 0 25px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .suggestion-btn {
+            background: white;
+            border: 1px solid #b8e5d1;
+            color: #0d8f63;
+            padding: 10px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .suggestion-btn:hover {
+            background: #eaf7f1;
+        }
+
+        /* Input */
+        .chat-input-area {
+            padding: 18px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 12px;
+            background: #fafafa;
+        }
+
+        #userInput {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        #userInput:focus {
+            border-color: #0d8f63;
+        }
+
+        #sendBtn {
+            background: #0d8f63;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #sendBtn:hover {
+            background: #08764f;
+        }
+
+        #sendBtn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            padding: 12px;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .main-container {
+                margin: 15px auto;
+                padding: 0 10px;
+            }
+
+            .chat-card {
+                height: 80vh;
+                min-height: 450px;
+            }
+
+            .chat-header {
+                padding: 15px;
+            }
+
+            .chat-header h2 {
+                font-size: 18px;
+            }
+
+            .chat-messages {
+                padding: 15px;
+            }
+
+            .message {
+                max-width: 90%;
+                font-size: 14px;
+            }
+
+            .suggestions {
+                padding: 0 15px 15px;
+            }
+
+            .suggestion-btn {
+                font-size: 12px;
+            }
+
+            .chat-input-area {
+                padding: 12px;
+            }
+
+            #userInput {
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            #sendBtn {
+                padding: 0 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">NexHireAI</a>
+        <a href="/" class="home-btn">← Back to Home</a>
+    </nav>
+
+    <!-- Chat Section -->
+    <div class="main-container">
+
+        <div class="chat-card">
+
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="bot-icon">🤖</div>
+                <div>
+                    <h2>AI Career Assistant</h2>
+                    <p>Ask me anything about your career</p>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant">
+                    Hello! 👋 Welcome to NexHireAI Career Assistant.
+
+                    I can help you with:
+                    • Career guidance
+                    • Python and SQL
+                    • Interview preparation
+                    • Resume improvement
+                    • Technical skills
+                    • Job search advice
+
+                    What would you like to learn today?
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="suggestions">
+                <button class="suggestion-btn"
+                    onclick="sendSuggestion('How can I prepare for a SQL Developer interview?')">
+                    SQL Interview Preparation
+                </button>
+
+                <button class="suggestion-btn"
+                    onclick="sendSuggestion('What skills should I learn to become a Python Developer?')">
+                    Python Career
+                </button>
+
+                <button class="suggestion-btn"
+                    onclick="sendSuggestion('How can I improve my resume as a fresher?')">
+                    Resume Tips
+                </button>
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-area">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask your career question..."
+                    autocomplete="off"
+                >
+
+                <button id="sendBtn" onclick="sendMessage()">
+                    Send
+                </button>
+            </div>
+
+        </div>
+
+        <div class="footer-text">
+            Powered by NexHireAI & Local AI
+        </div>
+
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById("chatMessages");
+        const userInput = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
+
+        function addMessage(message, sender) {
+            const messageDiv = document.createElement("div");
+            messageDiv.classList.add("message", sender);
+
+            // Safely display text
+            messageDiv.textContent = message;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendSuggestion(question) {
+            userInput.value = question;
+            sendMessage();
+        }
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+
+            if (message === "") {
+                return;
+            }
+
+            addMessage(message, "user");
+
+            userInput.value = "";
+            sendBtn.disabled = true;
+            sendBtn.textContent = "...";
+
+            const typingMessage = document.createElement("div");
+            typingMessage.classList.add("typing");
+            typingMessage.textContent = "AI is thinking...";
+            chatMessages.appendChild(typingMessage);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const response = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: message
+                    })
+                });
+
+                const data = await response.json();
+
+                typingMessage.remove();
+
+                if (!response.ok) {
+                    addMessage(data.error || "Something went wrong.", "assistant");
+                } else {
+                    addMessage(data.response, "assistant");
+                }
+
+            } catch (error) {
+                typingMessage.remove();
+
+                addMessage(
+                    "Unable to connect to the AI assistant. Please check that Flask and Ollama are running.",
+                    "assistant"
+                );
+            }
+
+            sendBtn.disabled = false;
+            sendBtn.textContent = "Send";
+            userInput.focus();
+        }
+
+        // Send message using Enter key
+        userInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        });
+    </script>
+
+</body>
+</html>

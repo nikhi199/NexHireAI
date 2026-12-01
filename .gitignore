@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.env
+
+# Environment variables and secrets
+.env.*
+
+# IDE files
+.vscode/
+
+# Temporary files
+*.log

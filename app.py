@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, session
+from flask import Flask, render_template, request, redirect, session, jsonify
 import pyodbc
 import requests
 
@@ -33,7 +33,7 @@ def api_users():
 
 def get_api_jobs(search_term="Database Developer fresher in mumbai India"):
 
-    url = "https://jsearch.p.rapidapi.com/search-v2"
+    url = ""
 
     querystring = {
         "query": search_term,
@@ -43,7 +43,7 @@ def get_api_jobs(search_term="Database Developer fresher in mumbai India"):
     }
 
     headers = {
-        "x-rapidapi-key": "0992c53ce0msh12ea88e2f959e0ep15a3c5jsn431abc3adf40",
+        "x-rapidapi-key": "Add Key",
         "x-rapidapi-host": "jsearch.p.rapidapi.com"
     }
 
@@ -71,6 +71,11 @@ def get_api_jobs(search_term="Database Developer fresher in mumbai India"):
 @app.route('/')
 def home():
     return render_template('landing.html')
+
+# 🤖 AI Career Assistant Page
+@app.route('/ai_assistant')
+def ai_assistant():
+    return render_template('ai_assistant.html')
 
 
 # 🔐 Register
@@ -382,10 +387,83 @@ def view_applicants():
     )
 
 # 🚪 Logout
-@app.route('/logout')
-def logout():
-    session.clear()
-    return redirect('/')
+# 🤖 AI Career Assistant Chatbot
+@app.route('/api/chat', methods=['POST'])
+def ai_chat():
+
+    try:
+        # Get message from frontend
+        data = request.get_json()
+
+        user_message = data.get('message', '').strip()
+
+        if not user_message:
+            return jsonify({
+                "error": "Please enter a message."
+            }), 400
+
+        # Ollama API URL
+        ollama_url = "http://localhost:11434/api/generate"
+
+        # AI model and prompt
+        payload = {
+            "model": "llama3.2:1b",
+            "prompt": f"""
+You are NexHireAI Career Assistant.
+
+Your role is to help students, freshers, and job seekers with:
+- Career guidance
+- Job roles
+- Technical skills
+- Python
+- SQL
+- Interview preparation
+- Resume improvement
+- Job search advice
+
+Answer in simple English.
+Be helpful, friendly, and concise.
+Use examples when necessary.
+
+User question:
+{user_message}
+""",
+            "stream": False
+        }
+
+        # Send request to Ollama
+        response = requests.post(
+            ollama_url,
+            json=payload,
+            timeout=120
+        )
+
+        response.raise_for_status()
+
+        result = response.json()
+
+        # Return AI response to frontend
+        return jsonify({
+            "response": result.get("response", "")
+        })
+
+    except requests.exceptions.Timeout:
+
+        return jsonify({
+            "error": "The AI is taking too long to respond. Please try again."
+        }), 504
+
+    except requests.exceptions.RequestException as e:
+
+        return jsonify({
+            "error": "Unable to connect to the AI model."
+        }), 500
+
+    except Exception as e:
+
+        return jsonify({
+            "error": "Something went wrong."
+        }), 500
 
 # ▶ Run App
 if __name__ == '__main__':

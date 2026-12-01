@@ -98,6 +98,77 @@ body {
     margin-top: 30px;
 }
 
+/* 🤖 AI Career Assistant Section */
+.ai-assistant-section {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8faf9;
+}
+
+.ai-assistant-card {
+    width: 85%;
+    max-width: 900px;
+    text-align: center;
+    padding: 40px 30px;
+    background: linear-gradient(135deg, #e9f8f1, #f5fffb);
+    border: 1px solid #b8e5d1;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 128, 90, 0.08);
+    transition: 0.3s;
+}
+
+.ai-assistant-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 128, 90, 0.12);
+}
+
+.ai-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.ai-assistant-card h2 {
+    color: #0d8f63;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.ai-assistant-card p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 25px;
+}
+
+/* 💬 Chatbot Button */
+.ai-chat-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #0d8f63;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.ai-chat-btn:hover {
+    background: #08764f;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 143, 99, 0.2);
+}
+
+/* ℹ️ Assistant Information */
+.ai-info {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #666;
+}
+
 /* 🔹 Features */
 .features {
     text-align: center;
@@ -149,6 +220,7 @@ body {
 
 /* 🔹 Responsive */
 @media (max-width: 768px) {
+
     .hero h1 {
         font-size: 32px;
     }
@@ -160,6 +232,42 @@ body {
     .stats {
         flex-direction: column;
         gap: 20px;
+    }
+
+    /* AI Assistant Mobile Design */
+    .ai-assistant-section {
+        padding: 30px 15px;
+    }
+
+    .ai-assistant-card {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    .ai-assistant-card h2 {
+        font-size: 24px;
+    }
+
+    .ai-assistant-card p {
+        font-size: 15px;
+    }
+
+    .ai-chat-btn {
+        padding: 13px 20px;
+        font-size: 15px;
+    }
+
+    .ai-info {
+        line-height: 1.8;
+    }
+
+    .feature-box {
+        width: 85%;
+        margin: 10px auto;
+    }
+
+    .navbar {
+        padding: 15px 20px;
     }
 }
 
@@ -183,7 +291,7 @@ form input {
     border-radius: 8px;
 }
 
-/* 🔹 Button full width */
+/* 🔹 Button Full Width */
 form .btn {
     width: 100%;
 }
