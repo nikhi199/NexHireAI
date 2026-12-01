@@ -1,135 +1,243 @@
-# NexHireAI 🚀
+# 🚀 NexHireAI – AI-Powered Job Portal
 
-NexHireAI is a web-based job portal built using Flask, SQL Server, HTML, CSS, and JSearch API. The platform allows users to register, create profiles, search for jobs, apply for jobs, and view application history. It also integrates real-time job listings from the JSearch API.
+NexHireAI is a web-based job portal designed to connect job seekers with recruiters. It provides job searching, job posting, application management, and an AI-powered Career Assistant that helps users with career guidance, interview preparation, technical skills, and resume improvement.
 
-## Features
+The project is built using Python Flask, SQL Server, HTML, CSS, JavaScript, and a locally running AI model through Ollama.
 
-* User Registration and Login Authentication
-* User Profile Management
-* Job Posting System
-* Job Application Tracking
-* Resume Upload Support
-* Real-Time Job Search using JSearch API
-* SQL Server Database Integration
-* Responsive Dashboard Interface
+## ✨ Features
 
-## Technologies Used
+### 👤 Job Seeker
+- User Registration and Login
+- Profile Management
+- Browse and Search Jobs
+- Apply for Jobs
+- Track Applications
+- Job Search Filtering
 
-### Backend
+### 🏢 Recruiter
+- Recruiter Registration and Login
+- Post Job Vacancies
+- Manage Job Posts
+- View Applicants
+- Recruiter Dashboard
 
-* Python
-* Flask
+### 🤖 AI Career Assistant
+- AI-powered career guidance
+- Interview preparation assistance
+- Python and SQL learning guidance
+- Resume improvement suggestions
+- Job search advice
+- Technical skill recommendations
+- Interactive chatbot interface
+- Local AI inference using Ollama
+- Powered by Llama 3.2
+
+## 🛠️ Technologies Used
 
 ### Frontend
+- HTML5
+- CSS3
+- JavaScript
 
-* HTML
-* CSS
+### Backend
+- Python
+- Flask
+- Flask REST APIs
 
 ### Database
+- Microsoft SQL Server
+- pyodbc
 
-* Microsoft SQL Server
+### Artificial Intelligence
+- Ollama
+- Llama 3.2 (1B)
 
-### API
+### Tools
+- Visual Studio Code
+- Git
+- GitHub
+- SQL Server Management Studio
 
-* JSearch API (RapidAPI)
+## 🏗️ Project Architecture
 
-## Project Structure
+```text
+User
+ │
+ ▼
+Frontend
+HTML + CSS + JavaScript
+ │
+ ▼
+Flask Backend
+ │
+ ├── Job Portal Features
+ │
+ ├── SQL Server Database
+ │
+ └── AI Chat API (/api/chat)
+          │
+          ▼
+        Ollama
+          │
+          ▼
+      Llama 3.2
+          │
+          ▼
+    AI Response
+```
+
+## 📂 Project Structure
 
 ```text
 NexHireAI/
 │
 ├── app.py
-├── NexHireAI database.sql
-│
-├── templates/
-│   ├── dashboard.html
-│   ├── login.html
-│   ├── register.html
-│   ├── profile.html
-│   ├── add_job.html
-│   ├── post_job.html
-│   ├── my_applications.html
-│   ├── view_applicants.html
-│   └── api_users.html
+├── requirements.txt
+├── .gitignore
+├── test_ollama.py
 │
 ├── static/
-│   ├── dashboard.css
 │   └── landing.css
 │
-└── uploads/
+├── templates/
+│   ├── landing.html
+│   ├── ai_assistant.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── profile.html
+│   ├── post_job.html
+│   ├── my_applications.html
+│   └── view_applicants.html
+│
+└── README.md
 ```
 
-## Installation
+## ⚙️ Installation and Setup
 
-### 1. Clone Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/nikhi199/NexHireAI.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
 cd NexHireAI
 ```
 
-### 2. Install Dependencies
+### 3. Create a Virtual Environment
 
 ```bash
-pip install flask
-pip install pyodbc
-pip install requests
+python -m venv venv
 ```
 
-### 3. Configure Database
+### 4. Activate the Virtual Environment
 
-* Open SQL Server.
-* Create a database named `NexHireAI`.
-* Execute the provided SQL script:
+**Windows PowerShell:**
 
-  * `NexHireAI database.sql`
-
-### 4. Configure API Key
-
-Replace:
-
-```python
-"x-rapidapi-key": "ADD_YOUR_RAPIDAPI_KEY_HERE"
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-with your own RapidAPI key.
+### 5. Install Dependencies
 
-### 5. Run Project
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Configure SQL Server
+
+Configure your SQL Server connection in `app.py` according to your local SQL Server installation.
+
+Ensure that the required database and tables are created.
+
+### 7. Install Ollama
+
+Download and install Ollama:
+
+https://ollama.com/
+
+### 8. Download the AI Model
+
+Run the following command:
+
+```bash
+ollama pull llama3.2:1b
+```
+
+### 9. Start Ollama
+
+Ensure Ollama is running locally.
+
+### 10. Run the Flask Application
 
 ```bash
 python app.py
 ```
 
-Open:
+### 11. Open the Application
+
+Visit:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## Screenshots
+## 🤖 AI Career Assistant
 
-Add screenshots of:
+The AI Career Assistant is integrated into NexHireAI using Ollama and the Llama 3.2 model.
 
-* Login Page
-* Dashboard
-* Job Search Results
-* Profile Page
-* My Applications
+The chatbot sends user messages to a Flask API endpoint:
 
-## Future Enhancements
+```text
+/api/chat
+```
 
-* AI Resume Analyzer
-* Job Recommendation System
-* Email Notifications
-* Resume Parsing
-* Admin Dashboard
-* Interview Preparation Module
+The Flask backend communicates with Ollama locally and returns the generated response to the frontend.
 
-## Author
+### AI Workflow
 
-**Nikhil Gole**
+1. User enters a question in the chatbot.
+2. JavaScript sends the message to Flask.
+3. Flask sends the prompt to Ollama.
+4. Llama 3.2 generates a response.
+5. Flask returns the AI response.
+6. The chatbot displays the response.
 
-Aspiring Data Engineer | Python | SQL | Flask Developer
+## 🔒 Privacy & AI
 
-GitHub:
-https://github.com/nikhi199
+The AI chatbot runs locally using Ollama. User prompts are processed by the local AI model rather than requiring an external hosted AI API for chatbot inference.
+
+## 📌 Future Enhancements
+
+- AI-powered resume analysis
+- Personalized career roadmaps
+- AI mock interview system
+- Improved chatbot conversation memory
+- Job recommendation system
+- Resume-based job matching
+- Recruiter analytics dashboard
+- Enhanced job filtering
+- Improved UI/UX
+
+## 👨‍💻 Developer
+
+**Nikhil Pramod Gole**
+
+Bachelor of Science in Information Technology
+
+Interested in:
+- Python Development
+- SQL & Database Development
+- Artificial Intelligence
+- Data Engineering
+
+## ⭐ Support
+
+If you find this project interesting, consider giving the repository a ⭐ on GitHub!
+
+**GitHub Repository:**
+
+https://github.com/nikhi199/NexHireAI
